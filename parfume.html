@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA | Maison de Parfum</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond for Luxury Serif & Plus Jakarta Sans for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F9F6F0',
+                            200: '#EFE9DD',
+                        },
+                        obsidian: {
+                            800: '#1C1B1A',
+                            900: '#121110',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#A68341',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-100 text-obsidian-900 font-sans antialiased selection:bg-gold-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-obsidian-900 text-cream-100 text-xs tracking-widest uppercase py-2.5 px-4 text-center">
+        Complimentary Discovery Sample Set with orders over $150 &bull; Worldwide Express Shipping
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-cream-100/95 backdrop-blur-md border-b border-obsidian-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-obsidian-900 hover:bg-cream-200 focus:outline-none" aria-label="Open Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Brand Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <button onclick="navigateTo('home')" class="text-left focus:outline-none group">
+                        <span class="font-serif text-3xl tracking-[0.2em] font-semibold text-obsidian-900 block leading-none">AURELIA</span>
+                        <span class="text-[10px] tracking-[0.35em] uppercase text-gold-600 block mt-1">Maison de Parfum</span>
+                    </button>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex space-x-10">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-link text-xs uppercase tracking-[0.2em] py-2 border-b-2 border-gold-500 text-obsidian-900 font-medium transition-colors">
+                        Home
+                    </button>
+                    <button onclick="navigateTo('shop')" id="nav-shop" class="nav-link text-xs uppercase tracking-[0.2em] py-2 border-b-2 border-transparent text-obsidian-800/70 hover:text-obsidian-900 transition-colors">
+                        Collections
+                    </button>
+                    <button onclick="navigateTo('about')" id="nav-about" class="nav-link text-xs uppercase tracking-[0.2em] py-2 border-b-2 border-transparent text-obsidian-800/70 hover:text-obsidian-900 transition-colors">
+                        Our Story
+                    </button>
+                    <button onclick="navigateTo('contact')" id="nav-contact" class="nav-link text-xs uppercase tracking-[0.2em] py-2 border-b-2 border-transparent text-obsidian-800/70 hover:text-obsidian-900 transition-colors">
+                        Contact
+                    </button>
+                </nav>
+
+                <!-- Utility Icons (Cart Trigger) -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart(true)" class="relative p-2.5 rounded-full hover:bg-cream-200 transition-colors flex items-center gap-2 group" aria-label="Shopping Bag">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-obsidian-900 group-hover:text-gold-600 transition-colors"></i>
+                        <span class="hidden sm:inline text-xs uppercase tracking-wider font-medium">Bag</span>
+                        <span id="cart-badge" class="bg-obsidian-900 text-cream-100 text-[10px] font-medium w-5 h-5 rounded-full flex items-center justify-center">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-obsidian-900/10 px-6 py-4 space-y-3">
+            <button onclick="navigateTo('home')" class="block w-full text-left py-2 text-sm uppercase tracking-widest font-medium text-obsidian-900">Home</button>
+            <button onclick="navigateTo('shop')" class="block w-full text-left py-2 text-sm uppercase tracking-widest font-medium text-obsidian-900">Collections</button>
+            <button onclick="navigateTo('about')" class="block w-full text-left py-2 text-sm uppercase tracking-widest font-medium text-obsidian-900">Our Story</button>
+            <button onclick="navigateTo('contact')" class="block w-full text-left py-2 text-sm uppercase tracking-widest font-medium text-obsidian-900">Contact</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER (Simulated Multi-Page Views) -->
+    <main class="flex-grow">
+
+        <!-- ==================== PAGE 1: HOME ==================== -->
+        <section id="page-home" class="page-view block">
+            <!-- Hero Banner -->
+            <div class="relative bg-obsidian-900 text-cream-100 overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6 z-10">
+                        <p class="text-gold-500 text-xs uppercase tracking-[0.3em] font-medium">The Winter Reserve &bull; 2026</p>
+                        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.1] tracking-tight">
+                            Captured Essence of <span class="italic text-gold-400">Pure Gold</span> &amp; Oud.
+                        </h1>
+                        <p class="text-cream-200/80 text-base sm:text-lg max-w-xl font-light leading-relaxed">
+                            Small-batch botanical extrait de parfums crafted in Grasse. Designed to linger on skin like a quiet memory.
+                        </p>
+                        <div class="pt-4 flex flex-wrap gap-4">
+                            <button onclick="navigateTo('shop')" class="bg-gold-500 hover:bg-gold-600 text-obsidian-900 font-medium text-xs uppercase tracking-[0.2em] px-8 py-4 rounded-xl transition-all">
+                                Explore Collections
+                            </button>
+                            <button onclick="navigateTo('about')" class="border border-cream-100/30 hover:border-gold-400 text-cream-100 text-xs uppercase tracking-[0.2em] px-8 py-4 rounded-xl transition-all">
+                                The Atelier
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Wireframe / Placeholder Hero Visual -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-2xl overflow-hidden border border-gold-500/30 bg-obsidian-800 aspect-[4/5] flex flex-col items-center justify-center p-8 text-center shadow-2xl">
+                            <img src="https://placehold.co/600x750/1C1B1A/C5A059?text=AURELIA%0ANO.+01+ROYAL+OUD" 
+                                 onerror="this.style.display='none'" 
+                                 alt="Signature Bottle Wireframe" 
+                                 class="w-full h-full object-cover rounded-xl opacity-90">
+                            <div class="absolute bottom-6 left-6 right-6 bg-obsidian-900/85 backdrop-blur-md p-4 rounded-xl border border-gold-500/20 text-left">
+                                <span class="text-[10px] uppercase tracking-widest text-gold-400 block">Signature Scent</span>
+                                <span class="font-serif text-xl text-cream-100">L'Or Noir &mdash; Extrait de Parfum</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Scents Section -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+                    <div>
+                        <span class="text-gold-600 text-xs uppercase tracking-[0.25em] font-medium">Curated Selection</span>
+                        <h2 class="font-serif text-4xl text-obsidian-900 mt-2">Featured Creations</h2>
+                    </div>
+                    <button onclick="navigateTo('shop')" class="text-xs uppercase tracking-[0.2em] text-obsidian-900 hover:text-gold-600 font-medium flex items-center gap-2 border-b border-obsidian-900 pb-1">
+                        View All Scents <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- 3-Column Featured Grid -->
+                <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Olfactory Pillars Wireframe Strip -->
+            <div class="bg-cream-200/60 border-y border-obsidian-900/10 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                    <div class="p-6 rounded-2xl bg-cream-50/70 border border-obsidian-900/5">
+                        <i data-lucide="droplets" class="w-7 h-7 text-gold-600 mx-auto mb-4"></i>
+                        <h3 class="font-serif text-2xl mb-2">30% Perfume Oil</h3>
+                        <p class="text-sm text-obsidian-800/70 font-light">True Extrait concentration ensuring 14+ hours of intimate longevity.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-cream-50/70 border border-obsidian-900/5">
+                        <i data-lucide="sparkles" class="w-7 h-7 text-gold-600 mx-auto mb-4"></i>
+                        <h3 class="font-serif text-2xl mb-2">Macerated 90 Days</h3>
+                        <p class="text-sm text-obsidian-800/70 font-light">Aged in small batches to harmonize rare resins, woods, and florals.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-cream-50/70 border border-obsidian-900/5">
+                        <i data-lucide="package-check" class="w-7 h-7 text-gold-600 mx-auto mb-4"></i>
+                        <h3 class="font-serif text-2xl mb-2">Refillable Flacons</h3>
+                        <p class="text-sm text-obsidian-800/70 font-light">Heavyweight bespoke glass designed for lifelong refills at our boutiques.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: SHOP / COLLECTIONS ==================== -->
+        <section id="page-shop" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <!-- Header -->
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-gold-600 text-xs uppercase tracking-[0.25em] font-medium">The Fragrance Wardrobe</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl text-obsidian-900 mt-2 mb-4">Our Collections</h1>
+                    <p class="text-sm text-obsidian-800/70 font-light">
+                        Filter by olfactory identity to discover your signature scent.
+                    </p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12">
+                    <button onclick="filterProducts('All')" data-filter="All" class="filter-btn bg-obsidian-900 text-cream-100 text-xs uppercase tracking-widest px-6 py-3 rounded-xl transition-all">
+                        All Scents
+                    </button>
+                    <button onclick="filterProducts('Unisex')" data-filter="Unisex" class="filter-btn bg-cream-50 text-obsidian-900 border border-obsidian-900/15 hover:border-gold-500 text-xs uppercase tracking-widest px-6 py-3 rounded-xl transition-all">
+                        Unisex
+                    </button>
+                    <button onclick="filterProducts('Women')" data-filter="Women" class="filter-btn bg-cream-50 text-obsidian-900 border border-obsidian-900/15 hover:border-gold-500 text-xs uppercase tracking-widest px-6 py-3 rounded-xl transition-all">
+                        Women
+                    </button>
+                    <button onclick="filterProducts('Men')" data-filter="Men" class="filter-btn bg-cream-50 text-obsidian-900 border border-obsidian-900/15 hover:border-gold-500 text-xs uppercase tracking-widest px-6 py-3 rounded-xl transition-all">
+                        Men
+                    </button>
+                </div>
+
+                <!-- Product Catalog Grid -->
+                <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: ABOUT US ==================== -->
+        <section id="page-about" class="page-view hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Story Placeholder Image -->
+                    <div class="rounded-2xl overflow-hidden border border-obsidian-900/10 bg-cream-200 aspect-[4/3]">
+                        <img src="https://placehold.co/800x600/EFE9DD/121110?text=ATELIER+GRASSE%0ABRAND+HERITAGE+PLACEHOLDER" 
+                             alt="Atelier Placeholder" 
+                             class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- Brand Story Text -->
+                    <div class="space-y-6">
+                        <span class="text-gold-600 text-xs uppercase tracking-[0.25em] font-medium">Maison Heritage</span>
+                        <h1 class="font-serif text-4xl sm:text-5xl text-obsidian-900 leading-tight">
+                            Crafting Emotion Through Rare Botanicals.
+                        </h1>
+                        <p class="text-obsidian-800/80 text-base leading-relaxed font-light">
+                            Founded on the belief that perfume is invisible architecture, AURELIA bridges traditional French haute parfumerie with modern minimalist restraint.
+                        </p>
+                        <p class="text-obsidian-800/80 text-base leading-relaxed font-light">
+                            [Wireframe Placeholder: Insert founder philosophy, sustainable sourcing of Cambodian oud, Damascus rose harvests, and master perfumer biography here.]
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-6 pt-4 border-t border-obsidian-900/10">
+                            <div>
+                                <span class="font-serif text-3xl text-gold-600 block">100%</span>
+                                <span class="text-xs uppercase tracking-wider text-obsidian-800/70">Cruelty-Free &amp; Vegan</span>
+                            </div>
+                            <div>
+                                <span class="font-serif text-3xl text-gold-600 block">Grasse</span>
+                                <span class="text-xs uppercase tracking-wider text-obsidian-800/70">Formulated &amp; Bottled</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: CONTACT ==================== -->
+        <section id="page-contact" class="page-view hidden">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <span class="text-gold-600 text-xs uppercase tracking-[0.25em] font-medium">Concierge</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl text-obsidian-900 mt-2 mb-3">Get in Touch</h1>
+                    <p class="text-sm text-obsidian-800/70 font-light">
+                        For bespoke fragrance consultations, private orders, or boutique inquiries.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 bg-cream-50 p-8 sm:p-10 rounded-2xl border border-obsidian-900/10 shadow-sm">
+                    <!-- Store Details -->
+                    <div class="md:col-span-5 space-y-6 border-b md:border-b-0 md:border-r border-obsidian-900/10 pb-8 md:pb-0 md:pr-8">
+                        <div>
+                            <h3 class="font-serif text-2xl text-obsidian-900 mb-2">Flagship Boutique</h3>
+                            <p class="text-sm text-obsidian-800/70 leading-relaxed">
+                                142 Rue Saint-Honoré<br>
+                                75001 Paris, France
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-widest font-semibold text-gold-600 mb-1">Hours</h4>
+                            <p class="text-sm text-obsidian-800/70">Mon – Sat: 10:00 AM – 7:00 PM</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-widest font-semibold text-gold-600 mb-1">Direct Line</h4>
+                            <p class="text-sm text-obsidian-800/70">concierge@aureliaparfums.com<br>+33 1 42 68 55 00</p>
+                        </div>
+                    </div>
+
+                    <!-- Inquiry Form -->
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="md:col-span-7 space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-obsidian-900 mb-1.5">Full Name</label>
+                            <input type="text" required placeholder="Camille Laurent" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-obsidian-900/15 focus:border-gold-500 focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-obsidian-900 mb-1.5">Email Address</label>
+                            <input type="email" required placeholder="camille@example.com" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-obsidian-900/15 focus:border-gold-500 focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-obsidian-900 mb-1.5">Inquiry</label>
+                            <textarea rows="4" required placeholder="How may our fragrance specialists assist you?" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-obsidian-900/15 focus:border-gold-500 focus:outline-none text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-obsidian-900 hover:bg-gold-600 text-cream-100 text-xs uppercase tracking-[0.2em] font-medium py-4 rounded-xl transition-colors">
+                            Send Message
+                        </button>
+                        <div id="contact-feedback" class="hidden text-center text-xs text-gold-600 font-medium pt-2">
+                            Thank you. Our concierge will respond within 24 hours.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-obsidian-900 text-cream-200/70 py-12 border-t border-gold-500/20 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-serif text-2xl tracking-[0.2em] text-cream-100">AURELIA</span>
+                <p class="text-xs text-cream-200/50 mt-1">&copy; 2026 AURELIA Maison de Parfum. Prototype Wireframe.</p>
+            </div>
+            <div class="flex space-x-6 text-xs uppercase tracking-widest">
+                <button onclick="navigateTo('home')" class="hover:text-gold-400">Home</button>
+                <button onclick="navigateTo('shop')" class="hover:text-gold-400">Collections</button>
+                <button onclick="navigateTo('about')" class="hover:text-gold-400">About</button>
+                <button onclick="navigateTo('contact')" class="hover:text-gold-400">Contact</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-obsidian-900/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-obsidian-900/10">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-obsidian-900/10 flex justify-between items-center bg-cream-100">
+            <div>
+                <h2 class="font-serif text-2xl text-obsidian-900">Your Shopping Bag</h2>
+                <p class="text-xs text-obsidian-800/60">Complimentary gift wrapping included</p>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-cream-200 text-obsidian-900" aria-label="Close Cart">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Populated via JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-6 border-t border-obsidian-900/10 bg-cream-100 space-y-4">
+            <div class="flex justify-between items-center text-sm">
+                <span class="uppercase tracking-widest text-obsidian-800/70">Subtotal</span>
+                <span id="cart-subtotal" class="font-serif text-2xl font-semibold text-obsidian-900">$0</span>
+            </div>
+            <button onclick="handleCheckoutPlaceholder()" class="w-full bg-obsidian-900 hover:bg-gold-600 text-cream-100 text-xs uppercase tracking-[0.2em] font-medium py-4 rounded-xl transition-colors">
+                Proceed to Checkout
+            </button>
+            <p id="checkout-msg" class="hidden text-center text-xs text-gold-600 font-medium">
+                Prototype Notice: Checkout flow would initialize here.
+            </p>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-obsidian-900 text-cream-100 border border-gold-500/40 px-5 py-3.5 rounded-xl shadow-xl text-xs tracking-wider uppercase transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-2.5">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400"></i>
+        <span id="toast-text">Added to bag</span>
+    </div>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        // Placeholder Product Data
+        const perfumes = [
+            {
+                id: 1,
+                name: "L'Or Noir",
+                category: "Unisex",
+                notes: "Saffron • Cambodian Oud • Amber",
+                size: "100ml Extrait",
+                price: 240,
+                featured: true,
+                img: "https://placehold.co/500x600/F9F6F0/121110?text=L'OR+NOIR%0A100ML"
+            },
+            {
+                id: 2,
+                name: "Velours de Rose",
+                category: "Women",
+                notes: "Damask Rose • Pink Pepper • Cashmere",
+                size: "100ml Eau de Parfum",
+                price: 195,
+                featured: true,
+                img: "https://placehold.co/500x600/F9F6F0/121110?text=VELOURS+DE+ROSE%0A100ML"
+            },
+            {
+                id: 3,
+                name: "Bois d'Argent",
+                category: "Men",
+                notes: "Vetiver • Smoked Cedar • Bergamot",
+                size: "100ml Eau de Parfum",
+                price: 210,
+                featured: true,
+                img: "https://placehold.co/500x600/F9F6F0/121110?text=BOIS+D'ARGENT%0A100ML"
+            },
+            {
+                id: 4,
+                name: "Santal Crème",
+                category: "Unisex",
+                notes: "Australian Sandalwood • Cardamom • Iris",
+                size: "50ml Extrait",
+                price: 175,
+                featured: false,
+                img: "https://placehold.co/500x600/F9F6F0/121110?text=SANTAL+CREME%0A50ML"
+            },
+            {
+                id: 5,
+                name: "Fleur d'Oranger",
+                category: "Women",
+                notes: "Neroli • White Musk • Honey",
+                size: "100ml Eau de Parfum",
+                price: 185,
+                featured: false,
+                img: "https://placehold.co/500x600/F9F6F0/121110?text=FLEUR+D'ORANGER%0A100ML"
+            },
+            {
+                id: 6,
+                name: "Cuir Impérial",
+                category: "Men",
+                notes: "Tuscan Leather • Black Tea • Tonka",
+                size: "100ml Extrait",
+                price: 255,
+                featured: false,
+                img: "https://placehold.co/500x600/F9F6F0/121110?text=CUIR+IMPERIAL%0A100ML"
+            }
+        ];
+
+        // Cart State
+        let cart = [];
+
+        // Initialize Icons and Grids on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderFeatured();
+            renderCatalog('All');
+            updateCartUI();
+
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+        });
+
+        // Multi-Page Navigation Controller
+        function navigateTo(pageId) {
+            // Hide all views
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+            });
+
+            // Show target view
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.add('block');
+            }
+
+            // Update active nav link styling
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('border-gold-500', 'text-obsidian-900', 'font-medium');
+                link.classList.add('border-transparent', 'text-obsidian-800/70');
+            });
+
+            const activeLink = document.getElementById(`nav-${pageId}`);
+            if (activeLink) {
+                activeLink.classList.remove('border-transparent', 'text-obsidian-800/70');
+                activeLink.classList.add('border-gold-500', 'text-obsidian-900', 'font-medium');
+            }
+
+            // Close mobile menu if open & scroll top
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Product Card HTML
+        function createProductCard(product) {
+            return `
+                <div class="group bg-cream-50 rounded-2xl border border-obsidian-900/10 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:border-gold-500/40">
+                    <div>
+                        <div class="relative aspect-[4/5] bg-cream-200 overflow-hidden">
+                            <img src="${product.img}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-cream-50/90 backdrop-blur-xs text-obsidian-900 text-[10px] uppercase tracking-widest px-3 py-1 rounded-full border border-obsidian-900/10">
+                                ${product.category}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-serif text-2xl text-obsidian-900">${product.name}</h3>
+                                <span class="font-medium text-base text-gold-600">$${product.price}</span>
+                            </div>
+                            <p class="text-xs text-obsidian-800/60 mt-1">${product.size}</p>
+                            <p class="text-xs text-obsidian-800/80 mt-3 pt-3 border-t border-obsidian-900/10 tracking-wide">
+                                ${product.notes}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="addToCart(${product.id})" class="w-full py-3 rounded-xl border border-obsidian-900 text-obsidian-900 hover:bg-obsidian-900 hover:text-cream-100 text-xs uppercase tracking-[0.2em] font-medium transition-colors">
+                            Add to Bag
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Populate Home Featured Grid
+        function renderFeatured() {
+            const container = document.getElementById('featured-grid');
+            const featuredItems = perfumes.filter(p => p.featured);
+            container.innerHTML = featuredItems.map(createProductCard).join('');
+        }
+
+        // Populate & Filter Shop Catalog Grid
+        function renderCatalog(category) {
+            const container = document.getElementById('catalog-grid');
+            const filtered = category === 'All' 
+                ? perfumes 
+                : perfumes.filter(p => p.category === category);
+            
+            container.innerHTML = filtered.map(createProductCard).join('');
+        }
+
+        function filterProducts(category) {
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = "filter-btn bg-obsidian-900 text-cream-100 text-xs uppercase tracking-widest px-6 py-3 rounded-xl transition-all";
+                } else {
+                    btn.className = "filter-btn bg-cream-50 text-obsidian-900 border border-obsidian-900/15 hover:border-gold-500 text-xs uppercase tracking-widest px-6 py-3 rounded-xl transition-all";
+                }
+            });
+            renderCatalog(category);
+        }
+
+        // Cart Actions
+        function addToCart(productId) {
+            const product = perfumes.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} added to bag`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            subtotalEl.textContent = `$${subtotal}`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-obsidian-800/50">
+                        <i data-lucide="shopping-bag" class="w-10 h-10 mb-3 stroke-1"></i>
+                        <p class="font-serif text-xl text-obsidian-900">Your bag is empty</p>
+                        <p class="text-xs mt-1 max-w-xs">Explore our fragrance collections to find your signature scent.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between gap-4 bg-cream-100 p-3.5 rounded-xl border border-obsidian-900/10">
+                        <img src="${item.img}" alt="${item.name}" class="w-16 h-20 object-cover rounded-lg bg-cream-200">
+                        <div class="flex-grow">
+                            <h4 class="font-serif text-lg text-obsidian-900 leading-tight">${item.name}</h4>
+                            <p class="text-xs text-obsidian-800/60">${item.size} &bull; Qty: ${item.qty}</p>
+                            <p class="text-xs font-medium text-gold-600 mt-1">$${item.price * item.qty}</p>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="p-2 text-obsidian-800/40 hover:text-obsidian-900" aria-label="Remove item">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            document.getElementById('checkout-msg').classList.add('hidden');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function handleCheckoutPlaceholder() {
+            if (cart.length === 0) {
+                showToast("Your shopping bag is empty");
+                return;
+            }
+            document.getElementById('checkout-msg').classList.remove('hidden');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            document.getElementById('contact-feedback').classList.remove('hidden');
+            e.target.reset();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
