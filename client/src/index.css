@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream-100 text-obsidian-900 font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-gold-500 text-white;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-500;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.25em] text-gold-600;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-200 disabled:opacity-50;
+  }
+  .btn-dark {
+    @apply btn bg-obsidian-900 text-cream-100 hover:bg-gold-600;
+  }
+  .btn-gold {
+    @apply btn bg-gold-500 text-obsidian-900 hover:bg-gold-400;
+  }
+  .btn-outline {
+    @apply btn border border-obsidian-900 text-obsidian-900 hover:bg-obsidian-900 hover:text-cream-100;
+  }
+  .btn-ghost {
+    @apply btn border border-cream-100/30 text-cream-100 hover:border-gold-400;
+  }
+  .btn-sm {
+    @apply px-4 py-2.5 text-[11px];
+  }
+  .field {
+    @apply w-full rounded-xl border border-obsidian-900/15 bg-cream-50 px-4 py-3 text-sm placeholder:text-obsidian-800/40 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500/40;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-obsidian-900;
+  }
+  .card {
+    @apply rounded-2xl border border-obsidian-900/10 bg-cream-50;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-widest;
+  }
+  .prose-lux p {
+    @apply mb-4 text-sm font-light leading-relaxed text-obsidian-800/80;
+  }
+  .prose-lux h2 {
+    @apply mb-3 mt-8 text-2xl;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-cream-200;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent;
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+/* Hide number input spinners for the quantity control */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

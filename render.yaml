@@ -1,0 +1,28 @@
+# Render Blueprint — deploys the whole MERN app as ONE web service
+# (Express serves the built React app, so cookies/CORS "just work").
+# 1. Create a free MongoDB Atlas cluster and copy its connection string.
+# 2. Push this folder to GitHub, then on Render: New → Blueprint → select the repo.
+# 3. Fill in MONGO_URI and CLIENT_URL when prompted.
+services:
+  - type: web
+    name: aurelia
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false   # e.g. https://aurelia.onrender.com
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false

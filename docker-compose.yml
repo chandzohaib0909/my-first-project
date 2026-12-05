@@ -1,0 +1,27 @@
+# One-command local production-like stack:  docker compose up --build
+# Then seed demo data:                      docker compose exec app node src/seed/seed.js
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/aurelia
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-a-real-deployment-please}
+      CLIENT_URL: http://localhost:5000
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+
+volumes:
+  mongo-data:

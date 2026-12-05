@@ -1,0 +1,20 @@
+{
+  "name": "aurelia-maison-de-parfum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AURELIA — luxury perfume e-commerce (MERN stack: MongoDB, Express, React, Node)",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server install --omit=dev && npm --prefix client install --include=dev && npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "seed:destroy": "npm --prefix server run seed:destroy"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
